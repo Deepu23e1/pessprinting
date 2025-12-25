@@ -1,4 +1,4 @@
-import "../styles/hurryNow.css";
+import "./hurryNow.css";
 
 export default function HurryNow() {
   return (

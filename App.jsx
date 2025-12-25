@@ -1,19 +1,20 @@
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import MegaMenu from "./components/MegaMenu";
-import HurryNow from "./components/HurryNow";
-import HeroSection from "./components/HeroSection";
-import TemplateGrid from "./components/TemplateGrid";
-import Category from "./components/admin/Category";
-import ProductList from "./components/ProductList";
-import ProductDetailPage from "./components/ProductDetailPage";
+import Navbar from "./Navbar";
+import MegaMenu from "./MegaMenu";
+import HurryNow from "./HurryNow";
+import HeroSection from "./HeroSection";
+import CardGrid from "./CardGrid";
+import Category from "./Category";
+import SubProductField from "./SubProductField";
+import ProductDetailPage from "./ProductDetailPage";
 
-import "./styles/layout.css";
-import "./styles/Navbar.css";
-import "./styles/megaMenu.css";
-import "./styles/cards.css";
-import "./styles/hurryNow.css";
-import "./styles/hero.css";
+import "./layout.css";
+import "./Navbar.css";
+import "./megaMenu.css";
+import "./cards.css";
+import "./hurryNow.css";
+import "./hero.css";
+import "./sidebar.css";
 
 const data = [
   {
@@ -36,10 +37,12 @@ const data = [
 function HomePage() {
   return (
     <div className="app-wrapper">
-      <Navbar />
+      {/* <Navbar />
       <MegaMenu />
       <HurryNow />
-      <HeroSection />
+      <HeroSection /> */}
+      <SubProductField />
+      {/* <Category /> */}
       <div className="main-layout">
         <aside className="sidebar">
           <h4>Filters</h4>
@@ -52,7 +55,7 @@ function HomePage() {
         </aside>
 
         <main className="content-area">
-          <TemplateGrid data={data} />
+          <CardGrid templates={data} />
         </main>
       </div>
     </div>
@@ -64,7 +67,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/category" element={<Category />} />
-      <Route path="/products" element={<ProductList />} />
       <Route path="/product/:id" element={<ProductDetailPage />} />
     </Routes>
   );

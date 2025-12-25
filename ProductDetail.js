@@ -23,7 +23,7 @@ import {
   postData,
   currentDate,
   getData,
-} from "../../Service/fetchnodeadminservices";
+} from "./Service/fetchnodeadminservices";
 import { Form } from "react-router-dom";
 import { useEffect } from "react";
 export default function ProductDetail(props) {
@@ -68,14 +68,14 @@ export default function ProductDetail(props) {
 
   const fillCategory = () => {
     return categoryList.map((item) => {
-      return <MenuItem value={item.categoryid}>{item.categoryname}</MenuItem>;
+      return <MenuItem key={item.categoryid} value={item.categoryid}>{item.categoryname}</MenuItem>;
     });
   };
 
   const fillSubCategory = () => {
     return subcategoryList.map((item) => {
       return (
-        <MenuItem value={item.subcategoryid}>{item.subcategoryname}</MenuItem>
+        <MenuItem key={item.subcategoryid} value={item.subcategoryid}>{item.subcategoryname}</MenuItem>
       );
     });
   };
@@ -96,7 +96,7 @@ export default function ProductDetail(props) {
 
   const fillBrand = () => {
     return brandList.map((item) => {
-      return <MenuItem value={item.brandid}>{item.brandname}</MenuItem>;
+      return <MenuItem key={item.brandid} value={item.brandid}>{item.brandname}</MenuItem>;
     });
   };
 
@@ -113,7 +113,7 @@ export default function ProductDetail(props) {
 
   const fillProduct = () => {
     return productList.map((item) => {
-      return <MenuItem value={item.productid}>{item.productname}</MenuItem>;
+      return <MenuItem key={item.productid} value={item.productid}>{item.productname}</MenuItem>;
     });
   };
 

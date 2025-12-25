@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import "../styles/products.css";
+import "./products.css";
 
 // Sample product data - replace with API call later
 const sampleProducts = [
@@ -150,7 +150,7 @@ export default function ProductDetailPage() {
         return (
             <div className="product-not-found">
                 <h2>Product Not Found</h2>
-                <button onClick={() => navigate("/products")}>Back to Products</button>
+                <button onClick={() => navigate("/")}>Back to Home</button>
             </div>
         );
     }
@@ -173,8 +173,8 @@ export default function ProductDetailPage() {
 
     return (
         <div className="product-detail-container">
-            <button className="back-button" onClick={() => navigate("/products")}>
-                ← Back to Products
+            <button className="back-button" onClick={() => navigate("/")}>
+                ← Back to Home
             </button>
 
             <div className="product-detail-content">

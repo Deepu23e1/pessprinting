@@ -40,7 +40,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="nav-item" onClick={() => navigate("/products")} style={{ cursor: "pointer" }}>
+        <div className="nav-item" onClick={() => navigate("/")} style={{ cursor: "pointer" }}>
           <Package size={30} />
           <span>Products</span>
         </div>

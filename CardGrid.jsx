@@ -1,6 +1,6 @@
 import React from "react";
 import TemplateCard from "./TemplateCard";
-import styles from "../styles/CardGrid.module.css";
+import styles from "./CardGrid.module.css";
 
 export default function CardGrid({ templates }) {
   return (

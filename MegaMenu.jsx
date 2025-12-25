@@ -1,5 +1,5 @@
-import megaMenuData from "../data/megaMenuData";
-import "../styles/megaMenu.css";
+import megaMenuData from "./megaMenuData";
+import "./megaMenu.css";
 
 export default function MegaMenu() {
   return (

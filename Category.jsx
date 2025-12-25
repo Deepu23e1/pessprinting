@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import "../../styles/category.css";
-import { postData } from "../../Service/fetchnodeadminservices";
+import "./category.css";
+import { postData } from "./Service/fetchnodeadminservices";
 
 export default function Category() {
   const navigate = useNavigate();
@@ -53,23 +53,32 @@ export default function Category() {
       slug: slug,
     };
 
-    const result = await postData("products/add", body);
+    try {
+      const result = await postData("products/add", body);
 
-    setLoadingStatus(false);
+      setLoadingStatus(false);
 
-    if (result?.data) {
-      Swal.fire({
-        icon: "success",
-        title: "Product Created!",
-        text: `Product "${categoryName}" has been created successfully`,
-        confirmButtonText: "OK",
-      });
-      resetValue();
-    } else {
+      if (result.status && result.data) {
+        Swal.fire({
+          icon: "success",
+          title: "Category Created!",
+          text: `Category "${categoryName}" has been created successfully`,
+          confirmButtonText: "OK",
+        });
+        resetValue();
+      } else {
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: result.message || "Failed to create category. Please try again.",
+        });
+      }
+    } catch (error) {
+      setLoadingStatus(false);
       Swal.fire({
         icon: "error",
         title: "Error",
-        text: result?.message || "Something went wrong",
+        text: error.message || "An unexpected error occurred. Please try again.",
       });
     }
   };
